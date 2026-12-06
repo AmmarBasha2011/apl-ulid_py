@@ -1,6 +1,6 @@
 """مولّد تلقائياً — مكتبة ulid_py لـ APL.
 
-مكتبة ulid للغة APL.
+مكتبة ulid_py — مكتبة ulid للغة APL للغة APL.
 
 كل الأسماء وُلّدت آلياً من معرّفات الحزمة الحقيقية ulid، وتُرجم كل اسم إلى مسار
 Python كامل. كل عنصر يشير إلى كائن Python حقيقي في الحزمة.
@@ -9,60 +9,37 @@ Python كامل. كل عنصر يشير إلى كائن Python حقيقي في �
 import re
 
 ULID_PY_FUNCS = {
+    "وليد_ULID": "ulid.ULID",
+    "وليد_ULID_إلى_ويد": "ulid.ULID.to_uuid",
+    "وليد_ULID_إلى_ويد_4": "ulid.ULID.to_uuid4",
+    "وليد_ULID_بارس": "ulid.ULID.parse",
+    "وليد_ULID_تاريخ_ووقت": "ulid.ULID.datetime",
+    "وليد_ULID_تيميستامب": "ulid.ULID.timestamp",
+    "وليد_ULID_فروم_بايتات": "ulid.ULID.from_bytes",
+    "وليد_ULID_فروم_تاريخ_ووقت": "ulid.ULID.from_datetime",
+    "وليد_ULID_فروم_تيميستامب": "ulid.ULID.from_timestamp",
+    "وليد_ULID_فروم_صحيح": "ulid.ULID.from_int",
+    "وليد_ULID_فروم_نص": "ulid.ULID.from_str",
+    "وليد_ULID_فروم_هيكس": "ulid.ULID.from_hex",
+    "وليد_ULID_فروم_ويد": "ulid.ULID.from_uuid",
+    "وليد_ULID_ميليسيكوندس": "ulid.ULID.milliseconds",
+    "وليد_ULID_هيكس": "ulid.ULID.hex",
     "وليد_أساس_32_ديكود": "ulid.base32.decode",
     "وليد_أساس_32_ديكود_تيميستامب": "ulid.base32.decode_timestamp",
     "وليد_أساس_32_ديكود_راندومنيس": "ulid.base32.decode_randomness",
-    "وليد_أساس_32_ديكود_وليد": "ulid.base32.decode_ulid",
-    "وليد_أساس_32_نص_إلى_بايتات": "ulid.base32.str_to_bytes",
     "وليد_أساس_32_ينكود": "ulid.base32.encode",
     "وليد_أساس_32_ينكود_تيميستامب": "ulid.base32.encode_timestamp",
     "وليد_أساس_32_ينكود_راندومنيس": "ulid.base32.encode_randomness",
-    "وليد_أساس_32_ينكود_وليد": "ulid.base32.encode_ulid",
-    "وليد_ابي_ابي_ابي": "ulid.api.api.Api",
-    "وليد_ابي_ابي_ابي_إنشاء": "ulid.api.api.Api.create",
-    "وليد_ابي_ابي_ابي_بارس": "ulid.api.api.Api.parse",
-    "وليد_ابي_ابي_ابي_جديد": "ulid.api.api.Api.new",
-    "وليد_ابي_ابي_ابي_فروم_بايتات": "ulid.api.api.Api.from_bytes",
-    "وليد_ابي_ابي_ابي_فروم_تيميستامب": "ulid.api.api.Api.from_timestamp",
-    "وليد_ابي_ابي_ابي_فروم_راندومنيس": "ulid.api.api.Api.from_randomness",
-    "وليد_ابي_ابي_ابي_فروم_صحيح": "ulid.api.api.Api.from_int",
-    "وليد_ابي_ابي_ابي_فروم_نص": "ulid.api.api.Api.from_str",
-    "وليد_ابي_ابي_ابي_فروم_ويد": "ulid.api.api.Api.from_uuid",
-    "وليد_بروفيديرس_أساس_بروفيدير": "ulid.providers.base.Provider",
-    "وليد_بروفيديرس_أساس_بروفيدير_تيميستامب": "ulid.providers.base.Provider.timestamp",
-    "وليد_بروفيديرس_أساس_بروفيدير_جديد": "ulid.providers.base.Provider.new",
-    "وليد_بروفيديرس_أساس_بروفيدير_راندومنيس": "ulid.providers.base.Provider.randomness",
-    "وليد_بروفيديرس_افتراضي_بروفيدير": "ulid.providers.default.Provider",
-    "وليد_بروفيديرس_افتراضي_بروفيدير_تيميستامب": "ulid.providers.default.Provider.timestamp",
-    "وليد_بروفيديرس_افتراضي_بروفيدير_راندومنيس": "ulid.providers.default.Provider.randomness",
-    "وليد_بروفيديرس_مونوتونيك_بروفيدير": "ulid.providers.monotonic.Provider",
-    "وليد_بروفيديرس_مونوتونيك_بروفيدير_تيميستامب": "ulid.providers.monotonic.Provider.timestamp",
-    "وليد_بروفيديرس_مونوتونيك_بروفيدير_راندومنيس": "ulid.providers.monotonic.Provider.randomness",
-    "وليد_بروفيديرس_ميكروسيكوند_بروفيدير": "ulid.providers.microsecond.Provider",
-    "وليد_بروفيديرس_ميكروسيكوند_بروفيدير_تيميستامب": "ulid.providers.microsecond.Provider.timestamp",
-    "وليد_بروفيديرس_ميكروسيكوند_بروفيدير_جديد": "ulid.providers.microsecond.Provider.new",
-    "وليد_بروفيديرس_ميكروسيكوند_بروفيدير_راندومنيس": "ulid.providers.microsecond.Provider.randomness",
-    "وليد_بروفيديرس_وقت_أساس_بروفيدير": "ulid.providers.time.base.Provider",
-    "وليد_بروفيديرس_وقت_أساس_بروفيدير_ميكروسيكوندس": "ulid.providers.time.base.Provider.microseconds",
-    "وليد_بروفيديرس_وقت_أساس_بروفيدير_ميليسيكوندس": "ulid.providers.time.base.Provider.milliseconds",
-    "وليد_بروفيديرس_وقت_افتراضي_بروفيدير": "ulid.providers.time.default.Provider",
-    "وليد_بروفيديرس_وقت_افتراضي_بروفيدير_ميكروسيكوندس": "ulid.providers.time.default.Provider.microseconds",
-    "وليد_بروفيديرس_وقت_افتراضي_بروفيدير_ميليسيكوندس": "ulid.providers.time.default.Provider.milliseconds",
-    "وليد_بروفيديرس_وقت_نانوسيكوند_بروفيدير": "ulid.providers.time.nanosecond.Provider",
-    "وليد_بروفيديرس_وقت_نانوسيكوند_بروفيدير_ميكروسيكوندس": "ulid.providers.time.nanosecond.Provider.microseconds",
-    "وليد_بروفيديرس_وقت_نانوسيكوند_بروفيدير_ميليسيكوندس": "ulid.providers.time.nanosecond.Provider.milliseconds",
-    "وليد_كوديك_ديكود_تيميستامب": "ulid.codec.decode_timestamp",
-    "وليد_كوديك_ديكود_راندومنيس": "ulid.codec.decode_randomness",
-    "وليد_وليد_ULID": "ulid.ulid.ULID",
-    "وليد_وليد_ULID_تيميستامب": "ulid.ulid.ULID.timestamp",
-    "وليد_وليد_ULID_راندومنيس": "ulid.ulid.ULID.randomness",
-    "وليد_وليد_تيميستامب": "ulid.ulid.Timestamp",
-    "وليد_وليد_راندومنيس": "ulid.ulid.Randomness",
-    "وليد_وليد_ميموري_عرض": "ulid.ulid.MemoryView",
+    "وليد_فاليدات_نوع": "ulid.validate_type",
+    "وليد_قيمة_بروفيدير": "ulid.ValueProvider",
+    "وليد_قيمة_بروفيدير_تيميستامب": "ulid.ValueProvider.timestamp",
+    "وليد_قيمة_بروفيدير_راندومنيس": "ulid.ValueProvider.randomness",
+    "وليد_قيمة_بروفيدير_ينكريمينت_بايتات": "ulid.ValueProvider.increment_bytes",
 }
 
 ULID_PY_CONSTS = {
-    "وليد_أساس_32_ينكودينج": "ulid.base32.ENCODING",
+    "وليد_TYPE_تشيكينج": "ulid.TYPE_CHECKING",
+    "وليد_أساس_32_ينكود_2": "ulid.base32.ENCODE",
     "وليد_كونستانتس_BYTES_LEN": "ulid.constants.BYTES_LEN",
     "وليد_كونستانتس_HEX_REPR_LEN": "ulid.constants.HEX_REPR_LEN",
     "وليد_كونستانتس_INT_REPR_LEN": "ulid.constants.INT_REPR_LEN",
@@ -80,12 +57,12 @@ ULID_PY_CONSTS = {
     "وليد_كونستانتس_نانوسيكس_IN_ميليسيكس": "ulid.constants.NANOSECS_IN_MILLISECS",
 }
 
-IMPORT_MODULES = ['ulid', 'ulid.api.api', 'ulid.base32', 'ulid.codec', 'ulid.constants', 'ulid.providers.base', 'ulid.providers.default', 'ulid.providers.microsecond', 'ulid.providers.monotonic', 'ulid.providers.time.base', 'ulid.providers.time.default', 'ulid.providers.time.nanosecond', 'ulid.ulid']
+IMPORT_MODULES = ['ulid', 'ulid.base32', 'ulid.constants']
 IMPORT_CHECK = r"(?<![\w.])(?:ulid)\."
 IMPORT_STATEMENT = "import " + ", ".join(IMPORT_MODULES)
 
 ULID_PY_HELP = [
-    "# ulid_py - مكتبة ulid للغة APL",
+    "# ulid_py - مكتبة ulid_py — مكتبة ulid للغة APL للغة APL",
 ]
 
 _ULID_PY_TOKEN = re.compile(
